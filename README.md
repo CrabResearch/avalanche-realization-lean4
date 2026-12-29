@@ -1,15 +1,34 @@
-# avalanche-realization-lean4
+# Universal Realization of Avalanche Complexes on Directed Trees
 
-Lean 4 (`v4.34.1`) pure-Mathlib formalization for *Filtered Homotopy Realization of Simplicial Complexes by Sandpile Avalanches* (Concept DOI `10.5281/zenodo.22670007`).
+A finite tree can realize a prescribed sequence of firing sets. The Lean proofs
+construct the tree, remove auxiliary vertices by simplicial collapses, and show
+that the retractions respect the filtration.
 
-- **Toolchain**: `leanprover/lean4:v4.34.1`
-- **Dependencies**: `mathlib` (`d13f23b723b8a846827a245b89c10fc7d3f11612`) only.
-- **Verify root**: `AvalancheRealization.VerifyRoot`
-- **Audited endpoints** (`AvalancheRealization/AxiomAudit.lean`):
-  - `Proofs.AvalancheRealization.AV_ASM.av_thm_filtered`
-  - `Proofs.AvalancheRealization.AV_ASM.av_cor_filtration`
-  - `Proofs.AvalancheRealization.AV_ASM.av_cor_spheres`
-  - `Proofs.AvalancheRealization.AV_ASM.av_ex_torsion`
-  - `Proofs.AvalancheRealization.AV_ASM.av_prop_order`
-  - `Proofs.AvalancheRealization.AV_ASM.av_main`
-- **Permitted axioms**: strictly `[propext, Classical.choice, Quot.sound]`.
+[Read the paper](https://doi.org/10.5281/zenodo.22670007)
+
+## The topological example
+
+Example 4.2 uses ten triangles. The signed edge computation gives a cyclic
+group of order two. The file [Integral homology in degree one](Proofs/AvalancheRealization/AV_B2_SimplicialSingularHomologyIso.lean)
+identifies simplicial and singular homology for the realizations used here.
+The theorem `example_4_2` transports the order-two class through the collapse
+and rules out a homotopy equivalence with any finite wedge of spheres.
+The [geometric constructions](Proofs/AvalancheRealization/AV_B1_RP2AndWedgeHomotopy.lean)
+include the identification with the real projective plane and the sphere models.
+
+## Verification
+
+Use Lean `v4.34.1` and the Mathlib revision pinned in `lake-manifest.json`.
+Run these commands from the repository root.
+
+```sh
+lake exe cache get
+lake build AvalancheRealization.VerifyRoot
+lake env lean --trust=0 AvalancheRealization/AxiomAudit.lean
+lake env leanchecker --fresh AvalancheRealization.VerifyRoot
+```
+
+[The audit file](AvalancheRealization/AxiomAudit.lean) lists the declarations to check.
+The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The Lean files here use Mathlib and this project's modules. The accompanying
+NOTICE records upstream credits for the broader research workspace.
